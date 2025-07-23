@@ -1,0 +1,64 @@
+<!--<mat-tab-group>
+  <mat-tab label="Client">
+    <div *ngFor="let msg of messages">
+      <ng-container *ngIf="msg.author === 'client' || msg.author === 'support'">
+        <b>{{ msg.author }}:</b> {{ msg.content }}
+      </ng-container>
+    </div>
+    <input [(ngModel)]="clientMessage" />
+    <button (click)="send('client', clientMessage)">Envoyer</button>
+  </mat-tab>
+
+  <mat-tab label="Support">
+    <div *ngFor="let msg of messages">
+      <ng-container *ngIf="msg.author === 'client' || msg.author === 'support'">
+        <b>{{ msg.author }}:</b> {{ msg.content }}
+      </ng-container>
+    </div>
+    <input [(ngModel)]="supportMessage" />
+    <button (click)="send('support', supportMessage)">Envoyer</button>
+  </mat-tab>
+</mat-tab-group>-->
+
+<mat-tab-group
+  (selectedTabChange)="setView($event.index === 0 ? 'client' : 'support')"
+>
+  <mat-tab label="Client">
+    <div class="chat-container">
+      <div class="message-list client-view" *ngIf="currentView === 'client'">
+        <div
+          *ngFor="let msg of messages"
+          class="message"
+          [ngClass]="msg.author"
+        >
+          <strong>{{ msg.author }}:</strong> {{ msg.content }}
+        </div>
+      </div>
+      <div class="input-area">
+        <input [(ngModel)]="clientMessage" placeholder="Écrire un message..." />
+        <button (click)="send('client', clientMessage)">Envoyer</button>
+      </div>
+    </div>
+  </mat-tab>
+
+  <mat-tab label="Support">
+    <div class="chat-container">
+      <div class="message-list support-view" *ngIf="currentView === 'support'">
+        <div
+          *ngFor="let msg of messages"
+          class="message"
+          [ngClass]="msg.author"
+        >
+          <strong>{{ msg.author }}:</strong> {{ msg.content }}
+        </div>
+      </div>
+      <div class="input-area">
+        <input
+          [(ngModel)]="supportMessage"
+          placeholder="Écrire un message..."
+        />
+        <button (click)="send('support', supportMessage)">Envoyer</button>
+      </div>
+    </div>
+  </mat-tab>
+</mat-tab-group>

@@ -1,0 +1,53 @@
+.chat-container {
+  display: flex;
+  flex-direction: column;
+  height: 80vh;
+  padding: 1rem;
+
+  .message-list {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+
+    .message {
+      max-width: 70%;
+      padding: 0.7rem 1rem;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      word-wrap: break-word;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+
+      &.client {
+        background-color: #d9eaff;
+        border-left: 4px solid #007bff;
+      }
+
+      &.support {
+        background-color: #e2ffe9;
+        border-right: 4px solid #28a745;
+      }
+    }
+
+    // Alignement dynamique selon le rôle
+    &.client-view .client {
+      align-self: flex-end;
+    }
+    &.client-view .support {
+      align-self: flex-start;
+    }
+    &.support-view .support {
+      align-self: flex-end;
+    }
+    &.support-view .client {
+      align-self: flex-start;
+    }
+  }
+
+  .input-area {
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
